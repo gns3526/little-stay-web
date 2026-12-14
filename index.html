@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <meta name="theme-color" content="#c3a6dc">
+  <link rel="icon" type="image/svg+xml" href="bird.svg">
+  <link rel="preload" as="image" href="keyart.jpg">
+  <title>Little Stay · 작은 친절이 쌓이는 하루</title>
+  <meta name="description" content="리틀 스테이: 핑크 벨보이 짹짹이와 함께 눈 내리는 크리스마스 부티크 호텔을 꾸리는 아늑한 3D 호텔 경영 게임. 브라우저에서 바로 플레이하세요.">
+  <meta property="og:title" content="Little Stay · 리틀 스테이">
+  <meta property="og:description" content="짹짹이와 함께 작은 친절이 쌓이는 호텔을 꾸려 보세요.">
+  <meta property="og:image" content="keyart.jpg">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;color:#4a2c23;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#f6dcec,#b9a0d8 72%)}.game{position:relative;width:min(100vw,calc(100dvh * .5625));height:100dvh;overflow:hidden;background:#b9a0d8 url(keyart.jpg) center/cover no-repeat;box-shadow:0 24px 90px #4a2c2340}canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}#loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4.5% 7% 8%;text-align:center;z-index:2;background:#b9a0d8 url(keyart.jpg) center/cover no-repeat}#loading::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,#4a2c238c,#4a2c2300);pointer-events:none}.logo{width:78%;max-width:560px;filter:drop-shadow(0 6px 0 #4a2c2333);animation:bob 2.8s ease-in-out infinite}.bottom{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}.outline{margin:0;color:#fff;font-weight:800;text-shadow:0 2px 0 #4a2c23,2px 0 0 #4a2c23,-2px 0 0 #4a2c23,0 -2px 0 #4a2c23,2px 2px 0 #4a2c23,-2px 2px 0 #4a2c23,2px -2px 0 #4a2c23,-2px -2px 0 #4a2c23,0 4px 0 #4a2c23}#status{font-size:clamp(13px,3.6vmin,17px)}#percent{font-size:clamp(15px,4.2vmin,20px)}.track{width:78%;height:28px;border:4px solid #4a2c23;border-radius:99px;background:#fff6ea;box-shadow:0 4px 0 #4a2c2366;overflow:hidden}#fill{height:100%;width:0;border-radius:99px;background:linear-gradient(#ffc2d3 0 34%,#f27a9b 35% 76%,#d65d80 77%);transition:width .2s}.note{font-size:12px;color:#fff;text-shadow:0 1px 2px #4a2c23}button{border:4px solid #4a2c23;background:linear-gradient(#72c995 0 40%,#3e9e63 41% 80%,#2f7d4e 81%);color:#fff;font:800 16px system-ui,sans-serif;padding:12px 26px;border-radius:18px;cursor:pointer;box-shadow:0 4px 0 #4a2c2366;text-shadow:0 2px 0 #4a2c23}#retry{display:none}@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}@media(min-width:700px){.game{height:calc(100dvh - 32px);width:calc((100dvh - 32px) * .5625);border-radius:24px}}@media(prefers-reduced-motion:reduce){#fill{transition:none}.logo{animation:none}}
+  </style>
+</head>
+<body>
+  <main class="game" aria-label="리틀 스테이 게임">
+    <canvas id="unity-canvas" width="720" height="1280" tabindex="0" aria-label="짹짹이를 드래그 또는 WASD로 움직이세요"></canvas>
+    <div id="loading" role="status" aria-live="polite">
+      <img class="logo" src="logo.png" alt="LITTLE STAY">
+      <div class="bottom">
+        <p id="status" class="outline">짹짹이가 첫 손님을 기다리고 있어요.</p>
+        <div class="track"><div id="fill"></div></div>
+        <p id="percent" class="outline">준비 중</p>
+        <div class="note">첫 방문은 조금 더 걸릴 수 있어요.</div>
+        <a class="note" href="THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">3D 에셋 출처와 라이선스</a>
+        <button id="retry" onclick="location.reload()">다시 불러오기</button>
+      </div>
+    </div>
+  </main>
+  <script src="Build/WebShare.loader.js"></script>
+  <script src="Build/packs.js"></script>
+  <script>
+  {
+    const canvas=document.getElementById('unity-canvas');
+    const fill=document.getElementById('fill'),percent=document.getElementById('percent');
+    const show=p=>{fill.style.width=(p*100)+'%';percent.textContent=Math.round(p*100)+'%';};
+    // Cloudflare Pages serves at most 25 MiB a file, so Build/packs.js lists each large build file as parts to join.
+    const packs=window.LITTLE_STAY_PACKS,files={};
+    const total=packs.reduce((s,p)=>s+p.parts.reduce((t,q)=>t+q.size,0),0);
+    let got=0;
+    async function download(part){
+      const r=await fetch(part.url);
+      if(!r.ok)throw new Error(part.url+' '+r.status);
+      const reader=r.body.getReader(),chunks=[];
+      let n=0;
+      for(;;){const {done,value}=await reader.read();if(done)break;chunks.push(value);n+=value.length;got+=value.length;show(.75*Math.min(1,got/total));}
+      return {chunks,n};
+    }
+    async function join(pack){
+      const pieces=await Promise.all(pack.parts.map(download));
+      const bytes=new Uint8Array(pieces.reduce((s,p)=>s+p.n,0));
+      let o=0;for(const p of pieces)for(const c of p.chunks){bytes.set(c,o);o+=c.length;}
+      return bytes;
+    }
+    async function gunzip(bytes){
+      return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+    }
+    async function prepare(){
+      await Promise.all(packs.map(async p=>{
+        let bytes=await join(p);
+        // The browser's own gzip is much faster than the loader's script fallback, which still covers older browsers.
+        if(bytes[0]===0x1f&&bytes[1]===0x8b&&'DecompressionStream' in window)bytes=await gunzip(bytes);
+        files['Build/'+p.name]=bytes;
+      }));
+      const realFetch=window.fetch.bind(window);
+      window.fetch=(input,init)=>{
+        const url=typeof input==='string'?input:input.url;
+        for(const k in files)if(url.endsWith(k))return Promise.resolve(new Response(files[k],{headers:{'Content-Type':'application/octet-stream','Content-Length':String(files[k].length)}}));
+        return realFetch(input,init);
+      };
+    }
+    prepare().then(()=>createUnityInstance(canvas,{
+      dataUrl:'Build/WebShare.data.unityweb',frameworkUrl:'Build/WebShare.framework.js.unityweb',codeUrl:'Build/WebShare.wasm.unityweb',
+      streamingAssetsUrl:'StreamingAssets',companyName:'LittleStayPrototype',productName:'Little Stay',productVersion:'0.15.0',
+      matchWebGLToCanvasSize:true,autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,1.25),
+      cacheControl:()=>'no-store'
+    },p=>show(.75+.25*p)))
+    .then(instance=>{window.unityInstance=instance;for(const k in files)delete files[k];document.getElementById('loading').style.display='none';canvas.focus();})
+    .catch(error=>{console.error(error);document.getElementById('status').textContent='게임을 불러오지 못했어요. 연결 상태와 브라우저를 확인해 주세요.';percent.textContent='';document.getElementById('retry').style.display='block';});
+    canvas.addEventListener('contextmenu',e=>e.preventDefault());
+  }
+  </script>
+</body>
+</html>

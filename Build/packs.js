@@ -1,0 +1,1 @@
+window.LITTLE_STAY_PACKS=[{name:'WebShare.data.unityweb',parts:[{url:'Build/WebShare.data.unityweb.part1',size:15245421},{url:'Build/WebShare.data.unityweb.part2',size:15245420}]},{name:'WebShare.wasm.unityweb',parts:[{url:'Build/WebShare.wasm.unityweb.part1',size:11713904}]}];
