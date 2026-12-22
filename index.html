@@ -2,17 +2,45 @@
 <html lang="ko">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,viewport-fit=cover">
   <meta name="theme-color" content="#c3a6dc">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="icon" type="image/svg+xml" href="bird.svg">
   <link rel="preload" as="image" href="keyart.jpg">
-  <title>Little Stay · 작은 친절이 쌓이는 하루</title>
-  <meta name="description" content="리틀 스테이: 핑크 벨보이 짹짹이와 함께 눈 내리는 크리스마스 부티크 호텔을 꾸리는 아늑한 3D 호텔 경영 게임. 브라우저에서 바로 플레이하세요.">
-  <meta property="og:title" content="Little Stay · 리틀 스테이">
-  <meta property="og:description" content="짹짹이와 함께 작은 친절이 쌓이는 호텔을 꾸려 보세요.">
-  <meta property="og:image" content="keyart.jpg">
+  <link rel="preload" as="font" type="font/woff2" href="title.woff2" crossorigin>
+  <title>Little Stay · 짹짹이의 작은 호텔 섬</title>
+  <meta name="description" content="짹짹이와 함께 눈 내리는 섬의 분홍 호텔을 키우는 아늑한 3D 게임. 가만히 서 있기만 해도 일이 되고 코인이 쌓여요.">
+  <meta property="og:title" content="Little Stay · 짹짹이의 작은 호텔 섬">
+  <meta property="og:description" content="우유를 등에 지고 나눠 주고, 직원을 뽑아 호텔을 키워요. 설치 없이 바로 시작!">
+  <meta property="og:url" content="https://gns3526.github.io/little-stay-web/">
+  <meta property="og:image" content="https://gns3526.github.io/little-stay-web/keyart.jpg">
   <style>
-    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;color:#4a2c23;font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif}body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#f6dcec,#b9a0d8 72%)}.game{position:relative;width:min(100vw,calc(100dvh * .5625));height:100dvh;overflow:hidden;background:#b9a0d8 url(keyart.jpg) center/cover no-repeat;box-shadow:0 24px 90px #4a2c2340}canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}#loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:4.5% 7% 8%;text-align:center;z-index:2;background:#b9a0d8 url(keyart.jpg) center/cover no-repeat}#loading::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,#4a2c238c,#4a2c2300);pointer-events:none}.logo{width:78%;max-width:560px;filter:drop-shadow(0 6px 0 #4a2c2333);animation:bob 2.8s ease-in-out infinite}.bottom{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:10px}.outline{margin:0;color:#fff;font-weight:800;text-shadow:0 2px 0 #4a2c23,2px 0 0 #4a2c23,-2px 0 0 #4a2c23,0 -2px 0 #4a2c23,2px 2px 0 #4a2c23,-2px 2px 0 #4a2c23,2px -2px 0 #4a2c23,-2px -2px 0 #4a2c23,0 4px 0 #4a2c23}#status{font-size:clamp(13px,3.6vmin,17px)}#percent{font-size:clamp(15px,4.2vmin,20px)}.track{width:78%;height:28px;border:4px solid #4a2c23;border-radius:99px;background:#fff6ea;box-shadow:0 4px 0 #4a2c2366;overflow:hidden}#fill{height:100%;width:0;border-radius:99px;background:linear-gradient(#ffc2d3 0 34%,#f27a9b 35% 76%,#d65d80 77%);transition:width .2s}.note{font-size:12px;color:#fff;text-shadow:0 1px 2px #4a2c23}button{border:4px solid #4a2c23;background:linear-gradient(#72c995 0 40%,#3e9e63 41% 80%,#2f7d4e 81%);color:#fff;font:800 16px system-ui,sans-serif;padding:12px 26px;border-radius:18px;cursor:pointer;box-shadow:0 4px 0 #4a2c2366;text-shadow:0 2px 0 #4a2c23}#retry{display:none}@keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}@media(min-width:700px){.game{height:calc(100dvh - 32px);width:calc((100dvh - 32px) * .5625);border-radius:24px}}@media(prefers-reduced-motion:reduce){#fill{transition:none}.logo{animation:none}}
+    @font-face{font-family:Title;src:url(title.woff2) format("woff2");font-display:swap}
+    @font-face{font-family:Text;src:url(text.woff2) format("woff2");font-display:swap}
+    *{box-sizing:border-box}
+    :root{--w:min(100vw,calc(100dvh * .5625));--wine:#7a2445;--ink:#5b3340}
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;color:var(--ink);font-family:Text,system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+    body{display:grid;place-items:center;background:radial-gradient(ellipse at 50% 0%,#fbe3ee,#c9b0e2 78%)}
+    .game{position:relative;width:var(--w);height:100dvh;overflow:hidden;background:#b9a0d8 url(keyart.jpg) center/cover no-repeat;box-shadow:0 24px 80px #7a244533}
+    canvas{display:block;width:100%;height:100%;touch-action:none;outline:none}
+    #loading{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:5% 7% calc(7% + env(safe-area-inset-bottom));text-align:center;z-index:2;background:#b9a0d8 url(keyart.jpg) center/cover no-repeat;transition:opacity .45s}
+    #loading.gone{opacity:0;pointer-events:none}
+    #loading::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(to top,#6d1f45d9,#6d1f4500);pointer-events:none}
+    .logo{width:78%;max-width:560px;filter:drop-shadow(0 8px 10px #6d1f4540);animation:bob 2.8s ease-in-out infinite}
+    .bottom{position:relative;z-index:1;width:100%;display:flex;flex-direction:column;align-items:center;gap:12px;color:#fff}
+    p{margin:0}#status{font:400 clamp(16px,2.5vh,22px)/1.35 Title,sans-serif;text-shadow:0 2px 6px #6d1f4599}#percent{font:400 clamp(17px,2.7vh,24px)/1 Title,sans-serif;text-shadow:0 2px 6px #6d1f4599}
+    .track{width:80%;height:26px;padding:4px;border-radius:99px;background:#fff8ef;box-shadow:0 5px 0 #e0a3b6,0 10px 22px #6d1f4566}
+    #fill{height:100%;width:0;min-width:18px;border-radius:99px;background:linear-gradient(#ffffff73 0 38%,#fff0 38%),repeating-linear-gradient(115deg,#ff7fa3 0 12px,#ffa9c1 12px 24px);background-size:auto,34px 100%;animation:slide 1s linear infinite;transition:width .2s}
+    .note{font-size:13px;color:#ffe9f1}
+    button{display:none;border:3px solid #fff;background:linear-gradient(#74d3a0,#55bc86);color:#fff;font:400 19px Title,sans-serif;padding:12px 28px;border-radius:22px;cursor:pointer;box-shadow:0 5px 0 #3b8f63}
+    .phone{display:none;position:absolute;top:50%;left:calc(50% + (100dvh - 32px) * .28125 + 34px);transform:translateY(-50%);width:232px;padding:22px 20px 18px;border-radius:30px;background:#fff8ef;box-shadow:0 7px 0 #e8c3cf,0 20px 44px #7a244533;text-align:center}
+    .phone h2{margin:0 0 4px;font:400 24px/1.25 Title,sans-serif;color:var(--wine)}.phone p{font-size:15px;line-height:1.45}.phone img{display:block;width:100%;height:auto;aspect-ratio:1;margin:10px 0 8px;border-radius:18px;background:#fff}
+    @keyframes bob{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-6px) rotate(1deg)}}
+    @keyframes slide{to{background-position:0 0,34px 0}}
+    @media(min-width:700px){.game{height:calc(100dvh - 32px);width:calc((100dvh - 32px) * .5625);border-radius:28px}}
+    @media(min-width:1080px) and (min-aspect-ratio:13/10){.phone{display:block}}
+    @media(prefers-reduced-motion:reduce){#fill{transition:none;animation:none}.logo{animation:none}}
   </style>
 </head>
 <body>
@@ -21,24 +49,33 @@
     <div id="loading" role="status" aria-live="polite">
       <img class="logo" src="logo.png" alt="LITTLE STAY">
       <div class="bottom">
-        <p id="status" class="outline">짹짹이가 첫 손님을 기다리고 있어요.</p>
+        <p id="status">짹짹이가 호텔 문을 열고 있어요</p>
         <div class="track"><div id="fill"></div></div>
-        <p id="percent" class="outline">준비 중</p>
-        <div class="note">첫 방문은 조금 더 걸릴 수 있어요.</div>
-        <a class="note" href="THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">3D 에셋 출처와 라이선스</a>
+        <p id="percent">준비 중</p>
+        <div class="note">첫 방문은 조금 더 걸릴 수 있어요</div>
+        <a class="note" href="THIRD-PARTY-NOTICES.txt" target="_blank" rel="noopener">3D 에셋과 글꼴 출처</a>
         <button id="retry" onclick="location.reload()">다시 불러오기</button>
       </div>
     </div>
   </main>
-  <script src="Build/WebShare.loader.js"></script>
-  <script src="Build/packs.js"></script>
+  <aside class="phone" aria-label="폰으로 하기">
+    <h2>폰으로도 놀아요!</h2>
+    <p>카메라로 찍으면 바로 시작돼요</p>
+    <img src="qr.png" width="392" height="392" alt="게임으로 바로 가는 QR 코드">
+    <p>설치 없이 무료예요</p>
+  </aside>
+  <script src="Build/WebShare.loader.js?v=202612221428"></script>
+  <script src="Build/packs.js?v=202612221428"></script>
   <script>
   {
     const canvas=document.getElementById('unity-canvas');
-    const fill=document.getElementById('fill'),percent=document.getElementById('percent');
+    const fill=document.getElementById('fill'),percent=document.getElementById('percent'),status=document.getElementById('status'),loading=document.getElementById('loading');
     const show=p=>{fill.style.width=(p*100)+'%';percent.textContent=Math.round(p*100)+'%';};
-    // Cloudflare Pages serves at most 25 MiB a file, so Build/packs.js lists each large build file as parts to join.
-    const packs=window.LITTLE_STAY_PACKS,files={};
+    // Phones and computers read differently packed pictures, so there is one data file for each.
+    const probe=document.createElement('canvas').getContext('webgl2'),has=n=>!!(probe&&probe.getExtension(n));
+    const phone=/[?&]pack=phone\b/.test(location.search)||(!has('WEBGL_compressed_texture_s3tc')&&has('WEBGL_compressed_texture_astc'));
+    // Build/packs.js lists each large build file as parts to join, which also lets them download side by side.
+    const list=window.LITTLE_STAY_PACKS,packs=[phone?list.phone:list.computer,list.code],files={};
     const total=packs.reduce((s,p)=>s+p.parts.reduce((t,q)=>t+q.size,0),0);
     let got=0;
     async function download(part){
@@ -46,7 +83,7 @@
       if(!r.ok)throw new Error(part.url+' '+r.status);
       const reader=r.body.getReader(),chunks=[];
       let n=0;
-      for(;;){const {done,value}=await reader.read();if(done)break;chunks.push(value);n+=value.length;got+=value.length;show(.75*Math.min(1,got/total));}
+      for(;;){const {done,value}=await reader.read();if(done)break;chunks.push(value);n+=value.length;got+=value.length;show(.8*Math.min(1,got/total));}
       return {chunks,n};
     }
     async function join(pack){
@@ -59,6 +96,8 @@
       return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
     }
     async function prepare(){
+      if(!probe)throw new Error('no webgl2');
+      probe.getExtension('WEBGL_lose_context')?.loseContext();
       await Promise.all(packs.map(async p=>{
         let bytes=await join(p);
         // The browser's own gzip is much faster than the loader's script fallback, which still covers older browsers.
@@ -72,14 +111,14 @@
         return realFetch(input,init);
       };
     }
-    prepare().then(()=>createUnityInstance(canvas,{
-      dataUrl:'Build/WebShare.data.unityweb',frameworkUrl:'Build/WebShare.framework.js.unityweb',codeUrl:'Build/WebShare.wasm.unityweb',
-      streamingAssetsUrl:'StreamingAssets',companyName:'LittleStayPrototype',productName:'Little Stay',productVersion:'0.15.0',
-      matchWebGLToCanvasSize:true,autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,1.25),
+    prepare().then(()=>{status.textContent='섬에 눈이 내리고 있어요';return createUnityInstance(canvas,{
+      dataUrl:'Build/WebShare.data.unityweb',frameworkUrl:'Build/WebShare.framework.js.unityweb?v=202612221428',codeUrl:'Build/WebShare.wasm.unityweb',
+      streamingAssetsUrl:'StreamingAssets',companyName:'LittleStayPrototype',productName:'Little Stay',productVersion:'0.16.0',
+      matchWebGLToCanvasSize:true,autoSyncPersistentDataPath:true,devicePixelRatio:Math.min(window.devicePixelRatio||1,2),
       cacheControl:()=>'no-store'
-    },p=>show(.75+.25*p)))
-    .then(instance=>{window.unityInstance=instance;for(const k in files)delete files[k];document.getElementById('loading').style.display='none';canvas.focus();})
-    .catch(error=>{console.error(error);document.getElementById('status').textContent='게임을 불러오지 못했어요. 연결 상태와 브라우저를 확인해 주세요.';percent.textContent='';document.getElementById('retry').style.display='block';});
+    },p=>show(.8+.2*p));})
+    .then(instance=>{window.unityInstance=instance;for(const k in files)delete files[k];loading.classList.add('gone');setTimeout(()=>loading.remove(),600);canvas.focus();})
+    .catch(error=>{console.error(error);status.textContent=probe?'게임을 불러오지 못했어요. 연결 상태를 확인해 주세요':'이 브라우저에서는 열 수 없어요. 크롬이나 사파리로 열어 주세요';percent.textContent='';document.getElementById('retry').style.display='block';});
     canvas.addEventListener('contextmenu',e=>e.preventDefault());
   }
   </script>
